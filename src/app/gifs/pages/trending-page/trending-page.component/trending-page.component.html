@@ -1,2 +1,6 @@
-<app-gif-list [urls]="trendingGifs" />
-  
+@if (!trendingService.loading()) {
+  <app-gif-list [gifs]="trendingGifs()" />
+}  
+@else {
+  <p>Loading...</p>
+}

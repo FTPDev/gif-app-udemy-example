@@ -1,19 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal,effect } from '@angular/core';
 import { GifList } from "@gifs/components/gif-list/gif-list";
-const imageUrls: string[] = [
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-1.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-2.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-3.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-4.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-5.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-6.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-7.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-8.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-9.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-10.jpg",
-  "https://flowbite.s3.amazonaws.com/docs/gallery/square/image-11.jpg"
-];
+import { TrendingService } from '@gifs/services/trending.service';
+import { Gif } from '@gifs/interfaces/gif.interface';
 @Component({
   selector: 'app-trending-page.component',
   imports: [GifList],
@@ -22,5 +10,13 @@ const imageUrls: string[] = [
 })
 export default class TrendingPageComponent {
 
-  trendingGifs = imageUrls;
+  trendingService = inject(TrendingService);
+  trendingGifs = signal<Gif[]>([]);
+  ngOnInit() {
+    this.trendingService.loadInitialGifs();
+    this.trendingGifs = this.trendingService.trendingGifs;
+  }
+  OnChangeGifs = effect(() => {
+    console.log('Gifs updated', this.trendingGifs());
+  });
 }

@@ -1,1 +1,14 @@
-<p>search-page.component works!</p>
+<h2 class="text-2xl font-bold mt-5">Página de busqueda</h2>
+<h3 class="text-lg font-bold mb-3">Busca gifs por nombre</h3>
+<section class="flex flex-col gap-4">
+  <input (keyup.enter)="onSearch(searchInput.value)" type="text" placeholder="Search your gif..."
+    class="mt-3 border border-gray-300 p-2 rounded-md p-2" #searchInput />
+</section>
+<section class="py-5">
+  @if (searchService.loading())
+  {<p>Cargando...</p>}
+  @else if (gifs().length === 0)
+  {<p>No hay gifs para mostrar</p>}
+  @else
+  {<app-gif-list [gifs]="gifs()" />}
+</section>
