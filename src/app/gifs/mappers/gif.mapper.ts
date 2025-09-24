@@ -5,7 +5,7 @@ export class GifMapper {
     static toGifs(items: GiphyResponse): Gif[] {
         return items.data.map(GifMapper.toGif);
     }
-    static toGif(item: any ): Gif {
+    static toGif(item: any): Gif {
         return {
             id: item.id,
             title: item.title,

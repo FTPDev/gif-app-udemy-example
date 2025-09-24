@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { SearchService } from '@gifs/services/search.service';
 interface SideMenuOptionsProps {
   icon: string;
   label: string;
@@ -13,6 +14,16 @@ interface SideMenuOptionsProps {
   styleUrl: './side-menu-options.component.css'
 })
 export class SideMenuOptionsComponent {
+  searchService = inject(SearchService);
+  historyRoutes = computed<SideMenuOptionsProps[]>(() => {
+    return [...this.menuOptions, ...Object.keys(this.searchService.history())
+      .map(key => ({
+        icon: 'fa-solid fa-clock-rotate-left',
+        label: key,
+        sublabels: `${this.searchService.history()[key].length} gifs`,
+        route: `/dashboard/history/${key}`
+      }))];
+  });
   menuOptions: SideMenuOptionsProps[] = [
     {
       icon: 'fa-solid fa-fire',
@@ -26,6 +37,7 @@ export class SideMenuOptionsComponent {
       sublabels: 'Find gifs',
       route: '/dashboard/search'
     },
-  ];
 
+  ];
+  
 }

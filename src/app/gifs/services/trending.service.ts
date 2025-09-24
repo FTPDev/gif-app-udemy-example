@@ -9,15 +9,30 @@ import { GifMapper } from '@gifs/mappers/gif.mapper';
 export class TrendingService {
     private trendingUrl = 'https://api.giphy.com/v1/gifs/trending/';
     http = inject(HttpClient);
-    trendingGifs = signal<Gif[]>([]);
+    gifs = signal<Gif[]>([]);
     loading = signal(true);
+    currentScrollState = signal(0);
+    currentOffset = signal(0);
+    LIMIT = 25;
 
-    loadInitialGifs() {
-        this.trending(25, 0).subscribe(response => {
-            this.trendingGifs.set(GifMapper.toGifs(response));
+    loadMoreGifs() {
+        if (this.loading()) return;
+        this.loading.set(true);
+        this.currentOffset.set(this.currentOffset() + this.LIMIT);
+        this.trending(this.LIMIT, this.currentOffset()).subscribe(response => {
+            const newGifs = GifMapper.toGifs(response);
+            this.gifs.update(currentGifs => [...currentGifs, ...newGifs]);
             this.loading.set(false);
         });
     }
+
+    loadInitialGifs() {
+        this.trending(25, 0).subscribe(response => {
+            this.gifs.set(GifMapper.toGifs(response));
+            this.loading.set(false);
+        });
+    }
+    
     trending(limit: number = 25, offset: number = 0) {
         return this.http.get<GiphyResponse>(this.trendingUrl, {
             params: {

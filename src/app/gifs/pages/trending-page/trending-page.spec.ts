@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import TrendingPageComponent from './trending-page';
 
-import { TrendingPageComponent } from './trending-page.component';
 
 describe('TrendingPageComponent', () => {
   let component: TrendingPageComponent;

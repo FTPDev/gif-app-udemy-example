@@ -1,0 +1,1 @@
+<app-gif-list moreClasses="overflow-y-scroll h-screen" [gifs]="trendingService.gifs()" (OnBottomReached)="trendingService.loadMoreGifs()"/>
